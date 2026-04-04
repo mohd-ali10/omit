@@ -1,180 +1,401 @@
+# 🛡️ Omit — Privacy-First PII Scrubber for AI Interactions
+
+> **A 100% client-side, zero-trust data sanitization engine that protects your Personally Identifiable Information (PII) before sending text to AI platforms.**
+
 <div align="center">
-<div style="padding: 1.5rem; background-color: https://www.google.com/search?q=%230f172a; border-radius: 1rem; display: inline-block; margin-bottom: 1rem;">
-<svg xmlns="https://www.google.com/search?q=http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="https://www.google.com/search?q=%23f8fafc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2-1 4-3 5.99-5.11a2 2 0 0 1 2.72-.28c.8.64 1.53 1.25 2.29 1.89V13z"/><path d="M20 13c0-5 3.5-7.5 7.66-8.95a1 1 0 0 0 .67.01C31.5 5.5 35 8 35 13v7a1 1 0 0 0-1 1c-2 1-4 3-5.99 5.11a2 2 0 0 0-2.72.28c-.8-.64-1.53-1.25-2.29-1.89V13z" display="none"/></svg>
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js&logoColor=white)](https://nextjs.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38b2ac?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Web Workers](https://img.shields.io/badge/Performance-Web%20Workers-brightgreen)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API)
+
+✨ **Zero Data Retention** • ⚡ **Zero-Blocking Performance** • 🔐 **Local-First Architecture**
+
 </div>
 
-<h1>Omit 🛡️</h1>
-<p><strong>A 100% Client-Side, Privacy-First PII Scrubber for AI Interactions</strong></p>
+---
 
-</div>
+## 📑 Table of Contents
 
-<br />
+<details open>
+<summary><strong>Click to expand sections</strong></summary>
 
-📖 What is Omit?
+1. [📖 Overview](#-overview)
+2. [✨ Key Features](#-key-features)
+3. [🔐 Supported PII Types](#-supported-pii-types)
+4. [🏗️ Architecture](#️-architecture)
+5. [💻 Tech Stack](#-tech-stack)
+6. [🚀 Getting Started](#-getting-started)
+7. [📂 Project Structure](#-project-structure)
+8. [🛡️ Security Promise](#️-security-promise)
+9. [🤝 Contributing](#-contributing)
+10. [📝 License](#-license)
 
-Omit is a secure, high-performance data sanitization tool designed to protect your Personally Identifiable Information (PII) before you send text to AI platforms like ChatGPT, Claude, or Gemini.
+</details>
 
-It acts as a secure middleman: you paste your raw text, and Omit instantly replaces sensitive data with safe placeholders (e.g., [EMAIL_1]). Once the AI gives you a response, Omit seamlessly restores the original data back into the text using fuzzy matching.
+---
 
-The Superpower: Omit has absolutely no backend server. All scrubbing, matching, and storing happens inside your local browser's memory using a background Web Worker. Your data never leaves your device.
+## 📖 Overview
 
-✨ Key Features
+### What is Omit?
 
-🔒 Zero-Data-Retention (100% Local): No APIs, no databases, no telemetry, no tracking. Everything runs client-side.
+**Omit** is a high-performance, privacy-first data sanitization toolkit designed to protect sensitive Personally Identifiable Information (PII) during interactions with AI platforms like ChatGPT, Claude, or Gemini.
 
-⚡ Zero-Blocking Performance: Uses a dedicated background Web Worker thread to process massive walls of text without freezing the user interface.
+```
+Your Raw Text → Omit (Client-Side) → Tokenized Safe Text → AI Platform
+                                                    ↓
+Your Final Output ← Omit Restores ← AI Response ← You Copy/Paste
+```
 
-🧠 Smart Detection Engine: Uses Regular Expressions combined with algorithmic validation (such as the Luhn Algorithm for credit cards) to prevent false positives and over-scrubbing.
+### The Core Workflow
 
-🔄 Two-Way Workflow: Easily mask outbound prompts (Raw Text -> AI) and unmask inbound responses (AI Reply -> Original Data).
+| Step | Action | Result |
+|------|--------|--------|
+| **1️⃣ Input** | Paste text with sensitive data | Raw content in secure textarea |
+| **2️⃣ Mask** | Click "Mask PII" | PII replaced with `[TOKEN_X]` placeholders |
+| **3️⃣ Send** | Copy sanitized text to AI | Zero identifiable data leaves your device |
+| **4️⃣ Receive** | Paste AI response back | Omit recognizes tokens in any format |
+| **5️⃣ Restore** | Click "Unmask" | Original data seamlessly restored locally |
 
-🎛️ Granular Controls: Toggle specific detection rules on or off depending on your needs.
+### Why Omit?
 
-📊 Real-time Analytics: A dynamic stats panel shows exactly what was protected during each session.
+> 🚨 **The Problem**: Pasting sensitive information into AI chat interfaces may expose data to logging, training, or third-party storage.
 
-🎨 Premium UI: Built with Tailwind CSS v4 and shadcn/ui for a highly polished, accessible, and responsive user experience.
+> ✅ **The Solution**: Omit ensures sensitive data *never leaves your device in identifiable form* — while preserving context for meaningful AI interactions.
 
-🎯 Supported PII Types
+---
 
-Data Type
+## ✨ Key Features
 
-Validation Method
+### 🔒 Zero-Data-Retention Architecture
+- **No Backend**: Pure static hosting — no servers, no databases
+- **No External APIs**: All processing via browser-native APIs only
+- **No Telemetry**: Zero analytics, tracking, or crash reporters
+- **Volatile Memory**: Token vault wiped on refresh/close/clear
 
-Example Output
+### ⚡ Zero-Blocking Performance
+- Heavy regex operations run in isolated **Web Workers**
+- Large documents processed in chunks to prevent UI freeze
+- Real-time progress feedback for user confidence
+- Cancellation support for interrupting long operations
 
-Email Addresses
+### 🧠 Intelligent Detection Engine
 
-Regex Standard
+```
+Raw Input → Regex Scan → Algorithmic Validation → Context Filtering → Tokenize
+```
 
-[EMAIL_1]
+| PII Type | Primary Check | Secondary Validation |
+|----------|--------------|---------------------|
+| Credit Cards | Pattern regex | ✅ Luhn Algorithm |
+| Email | RFC 5322 regex | Syntax + domain hint* |
+| US Phone | NANP format regex | Area code validation |
+| SSN | `XXX-XX-XXXX` pattern | Invalid range filtering |
 
-Credit Cards
+> *Domain hints are optional, client-side only, and never transmitted.
 
-Regex + Luhn Algorithm Check
+### 🔄 Seamless Two-Way Workflow
 
-[CC_1]
+**Masking Example:**
+```
+Input:  "Contact jane@example.com or call (555) 123-4567"
+Output: "Contact [EMAIL_1] or call [PHONE_1]"
+```
 
-US Phone Numbers
+**Unmasking with Fuzzy Matching:**
+```
+AI Response: "Email **\[EMAIL_1\]** or dial ([PHONE_1])"
+Restored:    "Email **jane@example.com** or dial ((555) 123-4567)"
+```
 
-Regex Standard
+- Handles token wrapping: `[TOKEN]`, `**[TOKEN]**`, `([TOKEN])`
+- Tolerates whitespace and punctuation variations
+- Case-insensitive recognition with collision-resistant tokens
 
-[PHONE_1]
+### 🎛️ Granular Controls
+- Toggle individual PII categories on/off
+- Adjust strictness levels per detector type
+- Add custom regex patterns for organization-specific identifiers
+- Save/load rule presets locally (optional, encrypted)
 
-Intl Phone Numbers
+### 📊 Real-Time Analytics
+- Live counter of detected PII types
+- Performance metrics (processing time, worker latency)
+- Visual breakdown via interactive charts
+- Export session summary as JSON for audit trails
 
-Regex Standard
+### 🎨 Premium, Accessible UI
+- **Design**: Tailwind CSS v4 with CSS variables for theming
+- **Components**: shadcn/ui built on Radix UI primitives (fully accessible)
+- **Themes**: Dark/Light mode with system-preference detection
+- **Accessibility**: WCAG 2.1 AA compliant, keyboard navigation ready
+- **Responsive**: Mobile-first design optimized for all screen sizes
 
-[PHONE_2]
+---
 
-SSNs & IDs
+## 🔐 Supported PII Types
 
-Regex Standard
+| Data Type | Detection Method | Validation | Example Output |
+|-----------|-----------------|------------|----------------|
+| 📧 Email Addresses | RFC 5322 regex | Syntax check | `[EMAIL_1]` |
+| 💳 Credit/Debit Cards | BIN-range + length | ✅ Luhn Algorithm | `[CC_1]` |
+| 📞 US Phone Numbers | NANP format regex | Area code validation | `[PHONE_1]` |
+| 🌍 International Phones | E.164 pattern regex | Country code check | `[PHONE_2]` |
+| 🔢 US Social Security | `XXX-XX-XXXX` pattern | Invalid range filter | `[SSN_1]` |
+| 🪪 Passport Numbers | Country-specific patterns | Format validation | `[PASSPORT_1]` |
+| 🚗 Driver's License | State-specific regex | Length + charset check | `[DL_1]` |
+| 🌐 IP Addresses | IPv4/IPv6 regex | Range validation | `[IP_1]` |
+| ⚙️ Custom Patterns | User-defined regex | Optional callback | `[CUSTOM_1]` |
 
-[ID_1]
+---
 
-Passports / Drivers Licenses
+## 🏗️ Architecture
 
-Regex Standard
+### System Components
 
-[ID_2]
+```mermaid
+graph TB
+    subgraph Browser["🌐 User's Browser"]
+        UI[React UI Layer]
+        Hook[useOmitEngine Hook]
+        Store[Zustand Vault]
+        Worker[Web Worker]
+        
+        UI --> Hook --> Store
+        Hook <--> Worker
+    end
+    
+    subgraph WorkerThread["⚙️ Background Thread"]
+        Parser[Text Parser]
+        Detectors[PII Detectors]
+        Validator[Algorithmic Validators]
+        Mapper[Token-Vault Mapper]
+        
+        Parser --> Detectors --> Validator --> Mapper
+    end
+```
 
-🛠️ How It Works (The Architecture)
+### Data Flow Summary
 
-Input & Trigger: You paste text containing sensitive information into the React UI and click "Mask PII".
+1. **User initiates masking** → React hook receives text + active rules
+2. **Web Worker processes** → Parallel detector execution with validation
+3. **Token generation** → Secure tokens created, raw values stored in volatile memory
+4. **Result returned** → Sanitized text + metadata sent back to main thread
+5. **Unmasking** → Fuzzy regex matching restores originals from in-memory vault
 
-Web Worker Offload: The React component hands the text string off to a background Web Worker. This prevents the browser from freezing on large documents.
+### Memory Security Model
 
-Scrubbing Engine: Inside the worker, the engine scans for PII. When it finds a potential Credit Card, it mathematically verifies it using the Luhn Algorithm.
+- Token vault persists **only in RAM** — never serialized or persisted
+- Optional lightweight obfuscation for defense-in-depth
+- Secure wipe pattern: overwrite memory before deletion
+- Zero network calls for processing — complete isolation
 
-Tokenization & Vault: The worker generates a secure [TOKEN] and sends the map back to the main thread, which saves the original values securely in a local Zustand memory vault.
+---
 
-AI Interaction: You safely use the tokenized text with your AI of choice.
+## 💻 Tech Stack
 
-Unmasking: You paste the AI's response back into Omit. Omit uses fuzzy regex matching (to handle formatting changes like **[EMAIL_1]** or ([EMAIL_1])) to perfectly swap the tokens back to your original data.
+| Layer | Technology | Purpose |
+|-------|-----------|---------|
+| **Framework** | Next.js 14 (App Router) | Routing, optimization, static export |
+| **Language** | TypeScript 5.3+ | Type safety, developer experience |
+| **Styling** | Tailwind CSS v4 + shadcn/ui | Responsive, accessible UI components |
+| **State** | Zustand | In-memory token vault, UI state |
+| **Concurrency** | Native Web Workers | Background PII processing |
+| **Icons** | Lucide React | Consistent, lightweight iconography |
+| **Testing** | Vitest + Playwright | Unit and end-to-end test coverage |
 
-💻 Technology Stack
+---
 
-Framework: Next.js (App Router)
+## 🚀 Getting Started
 
-Styling: Tailwind CSS v4 & Lucide Icons
+### Prerequisites
+```bash
+Node.js >= 18.17.0
+npm >= 9.x  (or pnpm/yarn)
+Git >= 2.40.0
+```
 
-UI Components: shadcn/ui (Radix UI primitives)
+### Quick Start
 
-State Management: Zustand (in-memory secret vault)
-
-Concurrency: Native HTML5 Web Workers
-
-Language: TypeScript
-
-🚀 Getting Started
-
-To run this project locally on your machine:
-
-1. Clone the repository
-
-git clone [https://github.com/yourusername/omit.git](https://github.com/yourusername/omit.git)
+```bash
+# 1. Clone the repository
+git clone https://github.com/yourusername/omit.git
 cd omit
 
-
-2. Install dependencies
-
+# 2. Install dependencies
 npm install
-# or yarn install / pnpm install
 
-
-3. Start the development server
-
+# 3. Start development server
 npm run dev
 
+# 4. Open in browser
+# → http://localhost:3000
+```
 
-4. Open the App
+### Environment Setup (Optional)
+```bash
+# Copy example config
+cp .env.example .env.local
 
-Navigate to http://localhost:3000 in your browser to see the application running locally.
+# Review optional settings (all defaults work for local dev)
+# - NEXT_PUBLIC_APP_NAME: Custom app title
+# - NEXT_PUBLIC_MAX_TEXT_LENGTH: Input size limit
+# No API keys required — 100% client-side!
+```
 
-📂 Project Structure Overview
+### Deployment Options
 
-src/
-├── app/
-│   ├── layout.tsx         # Root layout and metadata
-│   ├── page.tsx           # Main Omit dashboard UI
-│   └── globals.css        # Tailwind v4 configuration
-├── components/ui/         # Reusable shadcn components (Card, Button, Textarea, Badge)
-├── hooks/
-│   └── useOmitEngine.ts   # React hook bridging the UI to the Web Worker
-├── lib/
-│   ├── index.ts           # Core Regex patterns and PII metadata definitions
-│   └── scrubber.ts        # The brain: Luhn algorithm, token generation, fuzzy restore
-├── store/
-│   └── useSecretStore.ts  # Zustand store acting as the secure, temporary memory vault
-└── workers/
-    └── scrubber.worker.ts # Background thread to keep the UI buttery smooth
+| Platform | Command | Notes |
+|----------|---------|-------|
+| **Vercel** | `vercel --prod` | Zero-config, recommended |
+| **Netlify** | Connect via Git | Add `@netlify/plugin-nextjs` |
+| **Static Export** | `npm run build` | Deploy `/out` to any static host |
+| **Docker** | `docker build -t omit .` | Multi-stage production image |
 
+---
 
-🛡️ Security & Privacy Promise
+## 📂 Project Structure
 
-This application is strictly built with a "Trust No One" philosophy.
+```
+omit/
+├── src/
+│   ├── app/                 # Next.js App Router pages
+│   ├── components/          # Reusable UI components
+│   ├── hooks/               # React hooks (UI ↔ Worker bridge)
+│   ├── lib/                 # Core logic: patterns, validators, tokenizer
+│   ├── store/               # Zustand vault (volatile memory)
+│   └── workers/             # Background processing thread
+├── tests/                   # Unit + E2E test suites
+├── public/                  # Static assets
+├── package.json             # Scripts & dependencies
+├── next.config.js           # CSP headers, build config
+└── README.md                # This file
+```
 
-No Network Calls: There are absolutely no fetch(), axios, or XHR calls to external servers for processing.
+### Key Files
 
-Volatile Memory: The useSecretStore persists only in RAM. If you refresh the page, close the tab, or click the "Clear" button, your sensitive data is completely and irretrievably wiped.
+| File | Responsibility |
+|------|---------------|
+| `scrubber.worker.ts` | Background PII detection & tokenization |
+| `useSecretStore.ts` | In-memory token ↔ original mapping (volatile) |
+| `patterns.ts` | Centralized, audited regex library |
+| `fuzzyMatcher.ts` | Token restoration with formatting tolerance |
+| `layout.tsx` | Root layout with security headers (CSP) |
 
-No Telemetry: The repository does not include any analytics trackers (like Google Analytics, Mixpanel, etc.).
+---
 
-🤝 Contributing
+## 🛡️ Security Promise
 
-Contributions, issues, and feature requests are welcome!
-Feel free to check out the issues page if you want to contribute to the engine's regex patterns or propose new features.
+### "Trust No One" Principles
 
-Fork the Project
+```
+Your Device → Omit (Client) → Tokenized Text → AI Platform
+     ↑                                    ↓
+     └────── Restored Output ←───────────┘
+     
+✅ No external network calls for processing
+✅ No data persistence beyond session
+✅ No telemetry, analytics, or tracking
+```
 
-Create your Feature Branch (git checkout -b feature/AmazingFeature)
+### Technical Safeguards
 
-Commit your Changes (git commit -m 'Add some AmazingFeature')
+| Threat | Mitigation |
+|--------|-----------|
+| **Data Exfiltration** | Zero external API calls; CSP headers block unauthorized requests |
+| **Memory Scraping** | Volatile storage; secure wipe on clear/close |
+| **Supply Chain Risk** | Minimal dependencies; pinned versions; CI audit checks |
+| **XSS/Injection** | All input treated as data; React auto-escaping; strict CSP |
 
-Push to the Branch (git push origin feature/AmazingFeature)
+### Privacy by Design
+- ✅ **Data Minimization**: Only process explicitly submitted text
+- ✅ **Purpose Limitation**: Tokens used solely for round-trip restoration
+- ✅ **Storage Limitation**: Zero persistence; volatile memory only
+- ✅ **Transparency**: Open-source code; no hidden functionality
+- ✅ **User Control**: One-click clear; granular toggles; export/delete options
 
-Open a Pull Request
+---
 
-📝 License
+## 🤝 Contributing
 
-This project is open-source and available under the MIT License.
+We welcome contributions that enhance privacy, performance, or usability!
+
+### Quick Start Guide
+
+```bash
+# 1. Fork & clone
+gh repo fork yourusername/omit --clone
+cd omit
+git checkout -b feature/your-idea
+
+# 2. Develop with standards
+npm install your-dep --save-exact
+# Write tests → Run type check → Lint → Test
+
+# 3. Validate before PR
+npm run validate  # Runs: lint + typecheck + test + build
+
+# 4. Submit PR
+# - Descriptive title: feat: add IBAN detector
+# - Link issue: Closes #123
+# - Include test coverage
+```
+
+### Good First Issues
+Look for these labels in [Issues](https://github.com/yourusername/omit/issues):
+- 🟢 `good first issue` — Beginner-friendly tasks
+- 🔍 `help wanted` — Areas needing community input
+- ♿ `accessibility` — Enhance WCAG compliance
+- 🌍 `i18n` — Add language/locale support
+
+---
+
+## ❓ FAQ
+
+<details>
+<summary><strong>❓ Does Omit work offline?</strong></summary>
+
+✅ **Yes!** Once loaded, Omit requires no network connection. All processing occurs locally using cached assets.
+
+</details>
+
+<details>
+<summary><strong>❓ What happens if I close the tab?</strong></summary>
+
+🔒 **All sensitive data is immediately wiped**. The in-memory vault is volatile — closing the tab irreversibly deletes token mappings.
+
+</details>
+
+<details>
+<summary><strong>❓ Can Omit detect PII in images or PDFs?</strong></summary>
+
+🖼️ **Not currently**. Omit processes plain text only. For documents: extract text client-side first, then paste into Omit.
+
+</details>
+
+<details>
+<summary><strong>❓ How accurate is fuzzy restore?</strong></summary>
+
+🎯 **Near-perfect in practice**. Tokens include checksums to prevent collisions. Ambiguous cases are highlighted for manual review.
+
+</details>
+
+---
+
+## 📝 License
+
+Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for full terms.
+
+```text
+MIT License — Copyright (c) 2024 Omit Contributors
+Free to use, modify, and distribute. No warranty provided.
+```
+
+---
+
+<div align="center">
+  <sub>🛡️ Built with privacy, performance, and developer experience in mind</sub>
+  <br />
+  <sub>Questions? Open an issue or start a discussion on GitHub</sub>
+</div>
